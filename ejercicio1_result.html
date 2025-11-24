@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado del Cálculo</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding-top: 50px;
+        }
+        .container {
+            max-width: 500px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        .result-item {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        .result-item strong {
+            display: inline-block;
+            min-width: 200px;
+        }
+        .result-output {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Cálculo de compras - Resultado</h2>
+        
+        <div class="result-output">
+            <p class="result-item"><strong>Nombre del cliente:</strong> {{ nombre }}</p>
+            <p class="result-item"><strong>Total sin descuento:</strong> ${{ "{:,.0f}".format(total_sin_descuento).replace(",", "#").replace(".", ",").replace("#", ".") }}</p>
+            <p class="result-item"><strong>El descuento es:</strong> ${{ "{:,.2f}".format(descuento_monto).replace(",", "#").replace(".", ",").replace("#", ".") }}</p>
+            <p class="result-item"><strong>El total a pagar es:</strong> ${{ "{:,.2f}".format(total_a_pagar).replace(",", "#").replace(".", ",").replace("#", ".") }}</p>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="{{ url_for('ejercicio1') }}" class="btn btn-secondary">Realizar otra compra</a>
+            <a href="{{ url_for('index') }}" class="btn btn-info">Volver al Menú Principal</a>
+        </div>
+    </div>
+</body>
+</html>

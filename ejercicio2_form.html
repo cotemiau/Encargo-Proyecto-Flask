@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 2 - Inicio de Sesión</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding-top: 50px;
+        }
+        .container {
+            max-width: 400px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        .message-output {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        /* Colores para los mensajes según el requisito */
+        .message-success {
+            color: green;
+        }
+        .message-error {
+            color: red;
+        }
+        .form-group label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Inicio de sesión</h2>
+        
+        <form method="POST" action="{{ url_for('ejercicio2') }}">
+            <div class="form-group">
+                <label for="usuario">Ingresa tu nombre</label>
+                <input type="text" class="form-control" id="usuario" name="usuario" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="contrasena">Ingresa tu contraseña</label>
+                <input type="password" class="form-control" id="contrasena" name="contrasena" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block mt-4">Verificar</button>
+        </form>
+
+        {% if mensaje %}
+            {% if "Bienvenido" in mensaje %}
+                <div class="message-output message-success">{{ mensaje }}</div>
+            {% else %}
+                <div class="message-output message-error">{{ mensaje }}</div>
+            {% endif %}
+        {% endif %}
+        
+        <div class="text-center mt-3">
+            <a href="{{ url_for('index') }}">Volver al Menú Principal</a>
+        </div>
+    </div>
+</body>
+</html>
